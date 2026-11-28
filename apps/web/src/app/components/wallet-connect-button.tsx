@@ -27,6 +27,12 @@ export function WalletConnectButton() {
   const address = connected ? String(connected.account.address) : null;
   const error = connect.error ?? disconnect.error;
 
+const errorMessage =
+  error == null
+    ? null
+    : error instanceof Error
+      ? error.message
+      : String(error);
   return (
     <div className="relative">
       <button
@@ -94,11 +100,11 @@ export function WalletConnectButton() {
               </p>
             </>
           )}
-          {error && (
-            <p className="mt-3 text-sm text-red-700">
-              {error instanceof Error ? error.message : String(error)}
-            </p>
-          )}
+          {errorMessage && (
+  <p className="mt-3 text-sm text-red-700">
+    {errorMessage}
+  </p>
+)}
         </div>
       )}
     </div>

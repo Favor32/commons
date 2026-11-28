@@ -56,7 +56,7 @@ export function OrderButton({ listing }: Props) {
         seller: address(seller),
         orderId: BigInt(data.order_number),
         amount: BigInt(data.amount_lamports),
-        deadline: BigInt(Math.floor(Date.now() / 1000) + SEVEN_DAYS),
+         deadline: BigInt(Math.floor(Date.now() / 1000) + ESCROW_SECONDS),
       });
       const result = await client.sendTransaction([instruction]);
       setSignature(result.context.signature);
