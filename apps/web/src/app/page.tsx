@@ -1,69 +1,179 @@
-import Image from "next/image";
+import { WalletConnectButton } from "./components/wallet-connect-button";
+import { SignInButton } from "./components/sign-in-button";
+import { Mark } from "./components/mark";
+import { SiteHeader } from "./components/site-header";
+
+const pillars = [
+  {
+    n: "01",
+    name: "Wallet",
+    line: "Hold, send and receive money you can actually see.",
+    points: ["SOL and USDC balances", "Send and receive with QR", "Clear receipts for every payment"],
+    tone: "bg-amethyst text-paper",
+    sub: "text-paper/75",
+    rule: "border-paper/25",
+  },
+  {
+    n: "02",
+    name: "Marketplace",
+    line: "Hire people you trust, or offer what you do.",
+    points: ["Bakers, designers, tutors, repairs", "Agree price and currency up front", "Payment held safely until delivery"],
+    tone: "bg-saffron text-ink",
+    sub: "text-ink/75",
+    rule: "border-ink/20",
+  },
+  {
+    n: "03",
+    name: "Communities",
+    line: "Organise with the people around you.",
+    points: ["Create and join communities", "Discussions and events", "Proposals and simple voting"],
+    tone: "bg-lilac text-ink",
+    sub: "text-ink/75",
+    rule: "border-ink/20",
+  },
+  {
+    n: "04",
+    name: "Projects",
+    line: "Fund things together, in the open.",
+    points: ["Set a funding target", "Every contribution on record", "Clear rules on who can withdraw"],
+    tone: "bg-plum text-paper",
+    sub: "text-paper/75",
+    rule: "border-paper/25",
+  },
+  {
+    n: "05",
+    name: "Identity and reputation",
+    line: "A track record that belongs to you.",
+    points: ["A public profile", "Completed work and contributions", "Credentials anyone can verify"],
+    tone: "bg-sand text-ink",
+    sub: "text-ink/75",
+    rule: "border-ink/20",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+            <SiteHeader />
+
+      <main className="flex-1">
+        {/* HERO */}
+        <section className="grid gap-12 px-6 py-16 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-24">
+          <div className="lg:col-span-7">
+            <p className="mb-6 text-xs uppercase tracking-widest text-saffron">
+              Community. Work. Money.
+            </p>
+            <h1 className="text-6xl font-medium leading-[0.95] text-amethyst sm:text-8xl lg:text-9xl">
+              Your community.
+              <br />
+              Your opportunities.
+              <br />
+              <span className="text-saffron">Your money.</span>
+            </h1>
+            <p className="mt-10 max-w-xl text-lg leading-8 text-ink/75">
+              One place to pay, get paid, hire people you trust and build things
+              together, without needing to know anything about crypto.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a
+                href="#parts"
+                className="rounded-[10px] bg-amethyst px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-plum"
+              >
+                Explore the five parts
+              </a>
+              <a
+                href="#trust"
+                className="rounded-[10px] border border-amethyst px-7 py-3.5 text-sm font-medium text-amethyst transition-colors hover:bg-lilac"
+              >
+                How payments stay safe
+              </a>
+            </div>
+          </div>
+
+          {/* Sample confirm-payment screen */}
+          <div className="lg:col-span-5 lg:pt-10">
+            <div className="rounded-[14px] bg-amethyst p-8 text-paper">
+              <p className="text-xs uppercase tracking-widest text-saffron">
+                Sample screen
+              </p>
+              <h2 className="mt-2 text-3xl">Confirm payment</h2>
+              <p className="money mt-8 font-serif text-6xl">
+                25.00 <span className="text-2xl text-paper/70">USDC</span>
+              </p>
+              <dl className="mt-8 divide-y divide-paper/20 border-y border-paper/20 text-sm">
+                {[
+                  ["To", "Adaeze, home baker"],
+                  ["For", "Two-tier cake"],
+                  ["Network", "Solana Devnet"],
+                  ["Held until", "You approve delivery"],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex justify-between py-3">
+                    <dt className="text-paper/70">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 text-sm leading-6 text-paper/75">
+                You will always see exactly what you are approving, and the
+                network fee, before anything happens.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* FIVE PARTS */}
+        <div id="parts">
+          {pillars.map((p) => (
+            <section key={p.n} className={p.tone}>
+              <div className="grid gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-20">
+                <div className="lg:col-span-4">
+                  <span className="money font-serif text-xl opacity-70">{p.n}</span>
+                  <h2 className="mt-2 text-5xl font-medium leading-none lg:text-6xl">
+                    {p.name}
+                  </h2>
+                </div>
+                <p className="font-serif text-3xl leading-tight lg:col-span-5 lg:text-4xl">
+                  {p.line}
+                </p>
+                <ul className={`divide-y border-y lg:col-span-3 ${p.rule} ${p.rule.replace("border", "divide")}`}>
+                  {p.points.map((pt) => (
+                    <li key={pt} className={`py-3 text-sm ${p.sub}`}>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+
+        {/* TRUST */}
+        <section id="trust" className="px-6 py-16 lg:px-12 lg:py-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <h2 className="text-5xl font-medium leading-none text-amethyst lg:col-span-4 lg:text-6xl">
+              How payments stay safe
+            </h2>
+            <p className="text-lg leading-8 text-ink/75 lg:col-span-5">
+              When you hire someone, your payment is held in a protected account
+              that neither of you can touch alone. It is released to the seller
+              only when you approve the work, and it comes back to you if the job
+              is not delivered. We never ask for your secret words or keys.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-plum text-paper">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-8 lg:px-12">
+          <div className="flex items-center gap-2.5">
+            <Mark light />
+            <span className="font-serif text-2xl">commons</span>
+          </div>
+          <p className="text-sm text-paper/70">
+            In early development. Nothing here moves real money yet.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </>
   );
 }
