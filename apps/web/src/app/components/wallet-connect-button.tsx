@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 import {
   useConnect,
   useConnectedWallet,
@@ -25,24 +23,23 @@ export function WalletConnectButton() {
   const connect = useConnect(client);
   const disconnect = useDisconnect(client);
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const address = connected ? String(connected.account.address) : null;
   const error = connect.error ?? disconnect.error;
 
-const errorMessage =
-  error == null
-    ? null
-    : error instanceof Error
-      ? error.message
-      : String(error);
   return (
     <div className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="rounded-[10px] bg-amethyst px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-medium text-paper transition-colors hover:bg-plum"
+        className="rounded-[10px] bg-amethyst px-3 py-2 text-xs font-medium text-paper transition-colors hover:bg-plum sm:px-5 sm:py-2.5 sm:text-sm"
       >
-      {mounted && address ? shorten(address) : "Connect wallet"}
+        {mounted && address ? shorten(address) : "Connect wallet"}
       </button>
 
       {open && (
@@ -63,7 +60,7 @@ const errorMessage =
                   void disconnect.dispatch();
                   setOpen(false);
                 }}
-                className="mt-4 w-full rounded-[10px] border border-amethyst px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm text-amethyst hover:bg-lilac"
+                className="mt-4 w-full rounded-[10px] border border-amethyst px-4 py-2 text-sm text-amethyst hover:bg-lilac"
               >
                 Disconnect
               </button>
@@ -102,11 +99,11 @@ const errorMessage =
               </p>
             </>
           )}
-          {errorMessage && (
-  <p className="mt-3 text-sm text-red-700">
-    {errorMessage}
-  </p>
-)}
+          {error && (
+            <p className="mt-3 text-sm text-red-700">
+              {error instanceof Error ? error.message : String(error)}
+            </p>
+          )}
         </div>
       )}
     </div>
