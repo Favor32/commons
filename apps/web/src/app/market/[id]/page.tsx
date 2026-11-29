@@ -18,7 +18,7 @@ type Listing = {
   profiles: { display_name: string | null; wallet_address: string } | null;
 };
 
- function ListingPage() {
+ function ListingContent() {
   const { id } = useParams<{ id: string }>();
   const [listing, setListing] = useState<Listing | null>(null);
   const [loaded, setLoaded] = useState(false);
