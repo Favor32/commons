@@ -49,13 +49,14 @@ export default function OrdersPage() {
 
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [infos, setInfos] = useState<Record<string, EscrowInfo>>({});
-  const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
+    const [now, setNow] = useState<number | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lastSig, setLastSig] = useState<string | null>(null);
 
   // Tick every second so the countdown is live.
-  useEffect(() => {
+    useEffect(() => {
+    setNow(Math.floor(Date.now() / 1000));
     const t = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
     return () => clearInterval(t);
   }, []);
@@ -164,7 +165,8 @@ export default function OrdersPage() {
               const state = info.state;
               const iAmBuyer = me !== null && me === o.buyer?.wallet_address;
               const iAmSeller = me !== null && me === o.seller?.wallet_address;
-              const secondsLeft = info.deadline !== null ? info.deadline - now : null;
+               const secondsLeft =
+                info.deadline !== null && now !== null ? info.deadline - now : null;
               const expired = secondsLeft !== null && secondsLeft <= 0;
               return (
                 <li key={o.id} className="grid gap-3 py-6 lg:grid-cols-12 lg:gap-8">
