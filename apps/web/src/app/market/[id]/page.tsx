@@ -1,12 +1,12 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { SiteHeader } from "../../components/site-header";
 import { OrderButton } from "../../components/order-button";
 import { SafetyExplainer } from "../../components/safety-explainer";
 import { supabase } from "@/lib/supabase";
 import { formatSol } from "@/lib/format";
+import { Suspense, useEffect, useState } from "react";
 
 type Listing = {
   id: string;
@@ -18,7 +18,7 @@ type Listing = {
   profiles: { display_name: string | null; wallet_address: string } | null;
 };
 
-export default function ListingPage() {
+ function ListingPage() {
   const { id } = useParams<{ id: string }>();
   const [listing, setListing] = useState<Listing | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -72,5 +72,12 @@ export default function ListingPage() {
         {listing && <SafetyExplainer />}
       </main>
     </>
+  );
+}
+export default function ListingPage() {
+  return (
+    <Suspense fallback={null}>
+      <ListingContent />
+    </Suspense>
   );
 }

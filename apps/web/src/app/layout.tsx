@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import { MobileNav } from "./components/mobile-nav";
+import { Suspense } from "react";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -29,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <body className="min-h-full flex flex-col pb-14 md:pb-0">
         <Providers>
           {children}
-          <MobileNav />
+          <Suspense fallback={null}>
+            <MobileNav />
+          </Suspense>
         </Providers>
       </body>
     </html>
