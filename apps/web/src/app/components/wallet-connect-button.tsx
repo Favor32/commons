@@ -99,11 +99,12 @@ export function WalletConnectButton() {
               </p>
             </>
           )}
-          {error && (
+            {error ? (
             <p className="mt-3 text-sm text-red-700">
               {error instanceof Error ? error.message : String(error)}
             </p>
-          )}
+          ) : null}
+          
         </div>
       )}
     </div>
