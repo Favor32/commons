@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 import {
   useConnect,
   useConnectedWallet,
@@ -40,7 +42,7 @@ const errorMessage =
         onClick={() => setOpen((v) => !v)}
         className="rounded-[10px] bg-amethyst px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-medium text-paper transition-colors hover:bg-plum"
       >
-        {address ? shorten(address) : "Connect wallet"}
+      {mounted && address ? shorten(address) : "Connect wallet"}
       </button>
 
       {open && (
